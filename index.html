@@ -189,9 +189,7 @@ img,video,canvas,iframe{max-width:100%}
 html.f2-season-predec{--f2season-accent:#e54860;--f2season-glow:rgba(229,60,94,.16)}
 html.f2-season-holiday{--f2season-accent:#e84c5b;--f2season-glow:rgba(229,60,94,.22)}
 html.f2-season-predec body,html.f2-season-holiday body{background-image:radial-gradient(ellipse at 5% 0%,var(--f2season-glow),transparent 42%),radial-gradient(ellipse at 95% 8%,rgba(49,156,116,.12),transparent 38%);}
-html.f2-season-predec body::before,html.f2-season-holiday body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(255,255,255,.62) 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.7px);background-size:62px 62px,107px 107px;background-position:0 0,23px 41px;opacity:.23;animation:f2season-snow 30s linear infinite}
 html.f2-season-predec body::after,html.f2-season-holiday body::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;pointer-events:none;z-index:90;background:linear-gradient(90,#a82436,#e9c56b,#23875a,#e9c56b,#a82436);opacity:.9}
-@keyframes f2season-snow{from{background-position:0 0,23px 41px}to{background-position:0 360px,23px 541px}}
 #f2-season-countdown{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);left:50%;transform:translateX(-50%);z-index:9999;width:max-content;max-width:min(420px,calc(100vw - 24px));padding:11px 16px;border-radius:16px;border:1px solid rgba(235,194,104,.55);background:linear-gradient(135deg,rgba(12,16,27,.97),rgba(22,39,39,.97));color:#f4f5f8;box-shadow:0 8px 30px rgba(0,0,0,.38),0 0 22px var(--f2season-glow);font:600 13px/1.45 system-ui,sans-serif;backdrop-filter:blur(10px);text-align:center;opacity:1;visibility:visible;transition:opacity .65s ease,transform .65s ease,visibility .65s ease}#f2-season-countdown.f2-countdown-hide{opacity:0;visibility:hidden;transform:translate(-50%,-12px);pointer-events:none}
 #f2-season-countdown .f2season-small{font-size:11px;opacity:.82;font-weight:500}#f2-season-countdown .f2season-count{color:#f0cc79;font-size:16px;font-weight:800}
 html.f2-season-holiday header,html.f2-season-holiday .header,html.f2-season-holiday .navbar,html.f2-season-holiday .topbar{border-color:rgba(213,81,101,.32)}
@@ -1600,13 +1598,13 @@ document.addEventListener('DOMContentLoaded',()=>{academyHtmlRenderList157();});
 #f2-beta-bubbles{position:fixed;inset:0;z-index:9990;overflow:hidden;pointer-events:none;contain:layout paint}
 .f2-beta-bubble{position:absolute;bottom:-70px;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:radial-gradient(circle at 28% 25%,rgba(255,255,255,.9),rgba(66,190,255,.18) 34%,rgba(24,130,255,.12) 68%,rgba(255,255,255,.04));box-shadow:inset -4px -5px 12px rgba(40,130,255,.12),0 0 14px rgba(55,170,255,.12);pointer-events:auto;cursor:pointer;animation:f2BetaBubbleRise linear forwards;touch-action:manipulation}
 .f2-beta-bubble:after{content:"";position:absolute;left:22%;top:18%;width:24%;height:14%;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-35deg)}
+.f2-beta-particle{position:absolute;bottom:-70px;display:block;pointer-events:auto;cursor:pointer;animation:f2BetaParticleRise linear forwards;touch-action:manipulation;user-select:none;filter:drop-shadow(0 0 8px rgba(255,255,255,.25));}
 @keyframes f2BetaBubbleRise{to{transform:translate3d(var(--drift),-115vh,0) scale(1.12);opacity:.08}}
+@keyframes f2BetaParticleRise{to{transform:translate3d(var(--drift),-115vh,0) rotate(var(--spin)) scale(1.12);opacity:.1}}
 @keyframes f2BetaBubblePop{to{transform:scale(1.7);opacity:0}}
-.f2-beta-snowflake{position:absolute;bottom:-70px;display:block;color:#f4fbff;text-shadow:0 0 8px rgba(126,204,255,.8),0 0 16px rgba(255,255,255,.45);opacity:.9;pointer-events:auto;cursor:pointer;animation:f2BetaSnowFall linear forwards;touch-action:manipulation;user-select:none}
-@keyframes f2BetaSnowFall{to{transform:translate3d(var(--drift),-115vh,0) rotate(var(--spin));opacity:.12}}
 #f2-beta-bubble-toggle{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:9992;width:48px;height:48px;border:1px solid #62caff;border-radius:50%;background:linear-gradient(145deg,#17243d,#07101e);color:#fff;font-size:22px;box-shadow:0 0 18px #249dff66;cursor:pointer;touch-action:manipulation}
 #f2-beta-bubble-toggle[aria-pressed="false"]{opacity:.65;filter:grayscale(.6)}
-@media(prefers-reduced-motion:reduce){.f2-beta-bubble{animation-duration:18s!important}}
+@media(prefers-reduced-motion:reduce){.f2-beta-bubble,.f2-beta-particle{animation-duration:18s!important}}
 </style>
 <div id="f2-beta-bubbles" aria-hidden="true"></div>
 <button id="f2-beta-bubble-toggle" type="button" aria-label="Activar o desactivar burbujas" aria-pressed="true" title="Burbujas: activar/desactivar">🫧</button>
@@ -1614,32 +1612,26 @@ document.addEventListener('DOMContentLoaded',()=>{academyHtmlRenderList157();});
 (()=>{
  const layer=document.getElementById('f2-beta-bubbles'),toggle=document.getElementById('f2-beta-bubble-toggle');
  if(!layer||!toggle||window.__F2_BETA_BUBBLES_READY__)return;window.__F2_BETA_BUBBLES_READY__=true;
- let active=true,timer=null,seasonCheck=null;
- const SNOW_START=new Date('2026-12-01T00:00:00');
- const BUBBLES_BACK=new Date('2027-01-03T00:00:00');
- const isSnowSeason=()=>{const now=new Date();return now>=SNOW_START&&now<BUBBLES_BACK;};
- const pop=e=>{const b=e.currentTarget;b.style.animation='f2BetaBubblePop .22s ease-out forwards';b.style.pointerEvents='none';setTimeout(()=>b.remove(),230);};
+ let active=true,timer=null,seasonCheck=null,currentTheme='default';
+ const themeParticles={winter:['❄️','🌨️','⛄','✨'],candlemas:['🕯️','🌼','✨','🕊️'],laborday:['🛠️','⚙️','⭐','✨'],bookday:['📚','📖','✍️','✨'],christmas:['❄','❅','❆'],newyear:['🎆','✨','⭐','🎇'],kings:['👑','⭐','🎁','✨'],valentine:['💕','💗','💖','💘','🌹'],carnival:['🎭','🎊','🎉','🎨'],womensday:['💜','🌷','✨','🌸'],spring:['🌸','🌼','🦋','🍃'],waterday:['💧','🌊','🐬','🫧'],easter:['🐣','🥚','🌷','🕊️'],earthday:['🌎','🌱','🌿','🦋'],mothersday:['🌷','💐','💗','🌸'],environment:['🌳','🌱','🌎','🦋'],pride:['🏳️‍🌈','🌈','✨','💖'],fathersday:['👔','💙','🎁','⭐'],teachersday:['📚','✏️','🎓','⭐'],summer:['☀️','🌴','🌊','🍉'],friendship:['🤝','💛','🎉','✨'],independence:['🇬🇹','🎆','💙','🤍'],halloween:['🎃','🦇','👻','🕸️'],childrensday:['🧸','🎈','🎨','🎁'],autumn:['🍂','🍁','✨','🌰'],dayofdead:['🕯️','🌼','💀','✨'],thanksgiving:['🦃','🍁','🌽','✨'],blackfriday:['🛍️','🏷️','💳','✨'],cybermonday:['💻','⚡','🛒','✨'],collab:['✨','⭐','💫']};
+ const getTheme=()=>{const t=document.documentElement.dataset.f2ActiveTheme;return t||currentTheme||'default';};
+ const labelFor=t=>({winter:'❄️',candlemas:'🕯️',laborday:'🛠️',bookday:'📚',christmas:'❄️',newyear:'🎆',kings:'👑',valentine:'💕',carnival:'🎭',womensday:'💜',spring:'🌸',waterday:'💧',easter:'🐣',earthday:'🌎',mothersday:'🌷',environment:'🌳',pride:'🌈',fathersday:'👔',teachersday:'📚',summer:'☀️',friendship:'🤝',independence:'🇬🇹',halloween:'🎃',childrensday:'🧸',autumn:'🍂',dayofdead:'🕯️',thanksgiving:'🦃',blackfriday:'🛍️',cybermonday:'💻',collab:'💫'}[t]||'🫧');
+ const pop=e=>{const p=e.currentTarget;p.style.animation='f2BetaBubblePop .22s ease-out forwards';p.style.pointerEvents='none';setTimeout(()=>p.remove(),230);};
  const spawn=()=>{
   if(!active||document.hidden||layer.childElementCount>=16)return;
-  const snow=isSnowSeason(),b=document.createElement('span');
-  if(snow){
-   b.className='f2-beta-snowflake';b.textContent=['❄','❅','❆'][Math.floor(Math.random()*3)];
-   const size=14+Math.random()*24;b.style.fontSize=size+'px';b.style.left=(Math.random()*96)+'%';
-   b.style.animationDuration=(8+Math.random()*9)+'s';b.style.setProperty('--drift',(Math.random()*140-70)+'px');
-   b.style.setProperty('--spin',(Math.random()*240-120)+'deg');b.addEventListener('pointerdown',pop,{once:true});
-  }else{
-   b.className='f2-beta-bubble';const size=14+Math.random()*34;b.style.width=size+'px';b.style.height=size+'px';
-   b.style.left=(Math.random()*96)+'%';b.style.animationDuration=(7+Math.random()*8)+'s';
-   b.style.setProperty('--drift',(Math.random()*110-55)+'px');b.addEventListener('pointerdown',pop,{once:true});
-  }
-  layer.appendChild(b);b.addEventListener('animationend',()=>b.remove(),{once:true});
+  const theme=getTheme(),isDefault=theme==='default'||theme==='';let p=document.createElement('span');
+  if(isDefault){p.className='f2-beta-bubble';const size=14+Math.random()*34;p.style.width=size+'px';p.style.height=size+'px';}
+  else{p.className='f2-beta-particle';const list=themeParticles[theme]||themeParticles.collab;p.textContent=list[Math.floor(Math.random()*list.length)];p.style.fontSize=(17+Math.random()*24)+'px';p.style.color=theme==='christmas'?'#f5fbff':theme==='valentine'?'#ff8db8':theme==='halloween'?'#ff9c48':theme==='newyear'?'#ffe98b':'#eaf7ff';p.style.setProperty('--spin',(Math.random()*360-180)+'deg');}
+  p.style.left=(Math.random()*96)+'%';p.style.animationDuration=(7+Math.random()*9)+'s';p.style.setProperty('--drift',(Math.random()*140-70)+'px');
+  p.addEventListener('pointerdown',pop,{once:true});layer.appendChild(p);p.addEventListener('animationend',()=>p.remove(),{once:true});
  };
  const start=()=>{if(timer)return;spawn();timer=setInterval(spawn,560);};
  const stop=()=>{if(timer){clearInterval(timer);timer=null;}layer.replaceChildren();};
- const refreshSeasonMode=()=>{if(!active)return;stop();start();};
- toggle.addEventListener('click',()=>{active=!active;toggle.setAttribute('aria-pressed',String(active));toggle.textContent=active?(isSnowSeason()?'❄️':'🫧'):'○';if(active)start();else stop();});
+ const refreshTheme=()=>{currentTheme=getTheme();if(toggle){toggle.textContent=active?labelFor(currentTheme):'○';toggle.title=(currentTheme==='default'?'Burbujas':'Partículas '+currentTheme)+': activar/desactivar';toggle.setAttribute('aria-label','Activar o desactivar partículas temáticas');}if(active){stop();start();}};
+ window.addEventListener('f2-season-preview-change',e=>{if(e&&e.detail&&e.detail.theme)currentTheme=e.detail.theme;refreshTheme();});
+ toggle.addEventListener('click',()=>{active=!active;toggle.setAttribute('aria-pressed',String(active));toggle.textContent=active?labelFor(getTheme()):'○';if(active)start();else stop();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(active)start();});
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){start();seasonCheck=setInterval(refreshSeasonMode,60000);}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){start();seasonCheck=setInterval(()=>{const next=getTheme();if(next!==currentTheme)refreshTheme();},60000);}
  else{active=false;toggle.setAttribute('aria-pressed','false');toggle.textContent='○';}
 })();
 </script>
@@ -3034,3 +3026,155 @@ function addCards(){const home=document.getElementById('home');if(home&&!home.qu
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addCards,{once:true});else addCards();window.addEventListener('load',addCards,{once:true});console.info('[FUEGOff2] Contacto directo por correo; sin formulario, servidor ni recopilación de mensajes.')})();
 </script>
 <!-- Contacto por correo directo. Sin endpoint /api/feedback ni formulario de opiniones. -->
+
+<!-- FUEGOff2 · Motor integral de temáticas estacionales v1 -->
+<style id="f2-full-season-engine-style">
+:root{--f2-theme-accent:#42baff;--f2-theme-glow:rgba(66,186,255,.12);--f2-theme-deep:#0b1220;--f2-theme-line:rgba(255,255,255,.12)}
+html.f2-fulltheme-christmas{--f2-theme-accent:#e85a68;--f2-theme-glow:rgba(226,62,79,.20);--f2-theme-deep:#10251f;--f2-theme-line:rgba(228,190,104,.35)}
+html.f2-fulltheme-newyear{--f2-theme-accent:#e8c66e;--f2-theme-glow:rgba(226,190,92,.20);--f2-theme-deep:#211b35;--f2-theme-line:rgba(232,198,110,.38)}
+html.f2-fulltheme-valentine{--f2-theme-accent:#ff78ad;--f2-theme-glow:rgba(255,90,160,.20);--f2-theme-deep:#2b1426;--f2-theme-line:rgba(255,120,173,.34)}
+html.f2-fulltheme-spring{--f2-theme-accent:#79d99b;--f2-theme-glow:rgba(99,211,147,.17);--f2-theme-deep:#14251e;--f2-theme-line:rgba(121,217,155,.30)}
+html.f2-fulltheme-summer{--f2-theme-accent:#ffd16a;--f2-theme-glow:rgba(255,199,76,.19);--f2-theme-deep:#292116;--f2-theme-line:rgba(255,209,106,.34)}
+html.f2-fulltheme-autumn{--f2-theme-accent:#ff9a5b;--f2-theme-glow:rgba(255,137,74,.18);--f2-theme-deep:#291b16;--f2-theme-line:rgba(255,154,91,.34)}
+html.f2-fulltheme-halloween{--f2-theme-accent:#b78aff;--f2-theme-glow:rgba(164,103,255,.20);--f2-theme-deep:#1c1530;--f2-theme-line:rgba(183,138,255,.36)}
+
+html.f2-fulltheme-kings{--f2-theme-accent:#f2cf66;--f2-theme-glow:rgba(242,207,102,.2);--f2-theme-deep:#282116;--f2-theme-line:rgba(242,207,102,.35)}
+html.f2-fulltheme-carnival{--f2-theme-accent:#d88cff;--f2-theme-glow:rgba(216,140,255,.2);--f2-theme-deep:#25152d;--f2-theme-line:rgba(216,140,255,.35)}
+html.f2-fulltheme-womensday{--f2-theme-accent:#c78cff;--f2-theme-glow:rgba(199,140,255,.2);--f2-theme-deep:#24162e;--f2-theme-line:rgba(199,140,255,.35)}
+html.f2-fulltheme-waterday{--f2-theme-accent:#55d9ef;--f2-theme-glow:rgba(85,217,239,.2);--f2-theme-deep:#102630;--f2-theme-line:rgba(85,217,239,.35)}
+html.f2-fulltheme-easter{--f2-theme-accent:#a9d98b;--f2-theme-glow:rgba(169,217,139,.2);--f2-theme-deep:#1c2a20;--f2-theme-line:rgba(169,217,139,.35)}
+html.f2-fulltheme-earthday{--f2-theme-accent:#70d69a;--f2-theme-glow:rgba(112,214,154,.2);--f2-theme-deep:#13281f;--f2-theme-line:rgba(112,214,154,.35)}
+html.f2-fulltheme-mothersday{--f2-theme-accent:#ff91b9;--f2-theme-glow:rgba(255,145,185,.2);--f2-theme-deep:#2b1724;--f2-theme-line:rgba(255,145,185,.35)}
+html.f2-fulltheme-environment{--f2-theme-accent:#80d86e;--f2-theme-glow:rgba(128,216,110,.2);--f2-theme-deep:#17291a;--f2-theme-line:rgba(128,216,110,.35)}
+html.f2-fulltheme-pride{--f2-theme-accent:#e18bff;--f2-theme-glow:rgba(225,139,255,.2);--f2-theme-deep:#21172d;--f2-theme-line:rgba(225,139,255,.35)}
+html.f2-fulltheme-fathersday{--f2-theme-accent:#72baff;--f2-theme-glow:rgba(114,186,255,.2);--f2-theme-deep:#142236;--f2-theme-line:rgba(114,186,255,.35)}
+html.f2-fulltheme-teachersday{--f2-theme-accent:#8bb8ff;--f2-theme-glow:rgba(139,184,255,.2);--f2-theme-deep:#17243a;--f2-theme-line:rgba(139,184,255,.35)}
+html.f2-fulltheme-friendship{--f2-theme-accent:#ffd36e;--f2-theme-glow:rgba(255,211,110,.2);--f2-theme-deep:#292317;--f2-theme-line:rgba(255,211,110,.35)}
+html.f2-fulltheme-independence{--f2-theme-accent:#70bfff;--f2-theme-glow:rgba(112,191,255,.2);--f2-theme-deep:#12243a;--f2-theme-line:rgba(112,191,255,.35)}
+html.f2-fulltheme-childrensday{--f2-theme-accent:#ffbd69;--f2-theme-glow:rgba(255,189,105,.2);--f2-theme-deep:#2b2117;--f2-theme-line:rgba(255,189,105,.35)}
+html.f2-fulltheme-dayofdead{--f2-theme-accent:#f2a1d0;--f2-theme-glow:rgba(242,161,208,.2);--f2-theme-deep:#291a2b;--f2-theme-line:rgba(242,161,208,.35)}
+html.f2-fulltheme-thanksgiving{--f2-theme-accent:#e7a45d;--f2-theme-glow:rgba(231,164,93,.2);--f2-theme-deep:#2a2018;--f2-theme-line:rgba(231,164,93,.35)}
+html.f2-fulltheme-blackfriday{--f2-theme-accent:#d7d7e0;--f2-theme-glow:rgba(215,215,224,.18);--f2-theme-deep:#11131a;--f2-theme-line:rgba(215,215,224,.32)}
+html.f2-fulltheme-cybermonday{--f2-theme-accent:#4fe0ff;--f2-theme-glow:rgba(79,224,255,.2);--f2-theme-deep:#10232e;--f2-theme-line:rgba(79,224,255,.35)}
+html.f2-fulltheme-candlemas{--f2-theme-accent:#e7d48a;--f2-theme-glow:rgba(231,212,138,.18);--f2-theme-deep:#292518;--f2-theme-line:rgba(231,212,138,.32)}
+html.f2-fulltheme-laborday{--f2-theme-accent:#e5ad68;--f2-theme-glow:rgba(229,173,104,.18);--f2-theme-deep:#292017;--f2-theme-line:rgba(229,173,104,.32)}
+html.f2-fulltheme-bookday{--f2-theme-accent:#a9bdff;--f2-theme-glow:rgba(169,189,255,.18);--f2-theme-deep:#1a2033;--f2-theme-line:rgba(169,189,255,.32)}
+html.f2-fulltheme-winter{--f2-theme-accent:#8edcff;--f2-theme-glow:rgba(142,220,255,.2);--f2-theme-deep:#122332;--f2-theme-line:rgba(142,220,255,.35)}
+html.f2-fulltheme-collab{--f2-theme-accent:var(--f2-event-accent,#42baff);--f2-theme-glow:var(--f2-event-glow,rgba(66,186,255,.18))}
+html[class*="f2-fulltheme-"] body{background-color:#080c15;background-image:radial-gradient(ellipse at 8% 0%,var(--f2-theme-glow),transparent 43%),radial-gradient(ellipse at 92% 95%,var(--f2-theme-glow),transparent 42%);transition:background-color .5s ease,background-image .5s ease}
+html[class*="f2-fulltheme-"] body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;background-image:radial-gradient(circle,var(--f2-theme-accent) 1px,transparent 1.8px);background-size:74px 74px;animation:f2ThemeAmbient 32s linear infinite}
+html[class*="f2-fulltheme-"] body:after{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:95;pointer-events:none;background:linear-gradient(90,transparent,var(--f2-theme-accent),#fff, var(--f2-theme-accent),transparent);box-shadow:0 0 16px var(--f2-theme-glow)}
+html[class*="f2-fulltheme-"] .app,html[class*="f2-fulltheme-"] header,html[class*="f2-fulltheme-"] .top,html[class*="f2-fulltheme-"] .hero,html[class*="f2-fulltheme-"] .layout,html[class*="f2-fulltheme-"] main{position:relative;z-index:1}
+html[class*="f2-fulltheme-"] .top,html[class*="f2-fulltheme-"] header.top{border-color:var(--f2-theme-line)!important;box-shadow:0 5px 24px var(--f2-theme-glow)}
+html[class*="f2-fulltheme-"] .hero{border-color:var(--f2-theme-line)!important;background-image:linear-gradient(135deg,var(--f2-theme-glow),transparent 72%)!important;box-shadow:0 12px 34px var(--f2-theme-glow)}
+html[class*="f2-fulltheme-"] .card,html[class*="f2-fulltheme-"] .stat,html[class*="f2-fulltheme-"] .panel,html[class*="f2-fulltheme-"] .tool-card{border-color:var(--f2-theme-line)!important;box-shadow:0 5px 22px var(--f2-theme-glow)}
+html[class*="f2-fulltheme-"] .nav button.active,html[class*="f2-fulltheme-"] button:not(.social-gate-enter){border-color:var(--f2-theme-line)}
+html[class*="f2-fulltheme-"] .nav button.active{box-shadow:inset 3px 0 var(--f2-theme-accent),0 0 15px var(--f2-theme-glow)}
+html[class*="f2-fulltheme-"] h1,html[class*="f2-fulltheme-"] h2,html[class*="f2-fulltheme-"] h3{ text-shadow:0 0 18px var(--f2-theme-glow)}
+#f2-season-decor{position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden}
+#f2-season-decor .f2-decor-corner{position:absolute;top:5px;font-size:clamp(22px,4vw,38px);filter:drop-shadow(0 0 10px var(--f2-theme-glow));animation:f2DecorFloat 4s ease-in-out infinite alternate}
+#f2-season-decor .left{left:12px}#f2-season-decor .right{right:12px;animation-delay:-2s}
+#f2-season-decor .f2-decor-garland{position:absolute;left:0;right:0;top:0;height:9px;opacity:.85;background:repeating-linear-gradient(110deg,transparent 0 18px,var(--f2-theme-accent) 19px 21px,transparent 22px 38px)}
+#f2-season-decor .f2-decor-orb{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--f2-theme-accent);box-shadow:0 0 12px 4px var(--f2-theme-glow);animation:f2DecorBlink 2.2s ease-in-out infinite alternate}
+#f2-season-decor .f2-decor-float{position:absolute;bottom:-50px;font-size:22px;opacity:.0;animation:f2DecorRise 13s linear infinite}
+#f2-season-label{position:fixed;right:12px;bottom:12px;z-index:97;padding:7px 11px;border:1px solid var(--f2-theme-line);border-radius:999px;background:rgba(8,12,21,.82);color:#fff;font:600 11px system-ui;backdrop-filter:blur(8px);pointer-events:none;box-shadow:0 0 15px var(--f2-theme-glow)}
+@keyframes f2ThemeAmbient{to{background-position:74px 148px}}
+@keyframes f2DecorFloat{to{transform:translateY(7px) rotate(7deg)}}
+@keyframes f2DecorBlink{to{opacity:.35;transform:scale(.7)}}
+@keyframes f2DecorRise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.55}85%{opacity:.45}100%{transform:translateY(-110vh) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){html[class*="f2-fulltheme-"] body:before,#f2-season-decor *{animation:none!important}}
+@media(max-width:600px){#f2-season-label{bottom:7px;right:7px;font-size:10px}#f2-season-decor .f2-decor-corner{top:3px}}
+</style>
+<script id="f2-full-season-engine-runtime">
+(()=>{'use strict';
+ if(window.__F2_FULL_SEASON_ENGINE__)return;window.__F2_FULL_SEASON_ENGINE__=true;
+ const PRIVATE_TEST_BUILD=false,root=document.documentElement,KEY='f2_theme_preview_v1';
+ const themes={
+  christmas:{label:'Navidad',icon:'🎄',items:['🎄','🎁','✨','🔔','❄️'],className:'christmas'},
+  newyear:{label:'Año Nuevo',icon:'🎆',items:['🎆','✨','⭐','🎇'],className:'newyear'},
+  winter:{label:'Invierno',icon:'❄️',items:['❄️','🌨️','⛄','✨'],className:'winter'},
+  kings:{label:'Día de Reyes',icon:'👑',items:['👑','⭐','🎁','✨'],className:'kings'},
+  candlemas:{label:'Día de la Candelaria',icon:'🕯️',items:['🕯️','🌼','✨','🕊️'],className:'candlemas'},
+  valentine:{label:'San Valentín',icon:'💘',items:['💗','💖','💕','🌹','✨'],className:'valentine'},
+  carnival:{label:'Carnaval',icon:'🎭',items:['🎭','🎊','🎉','🎨'],className:'carnival'},
+  womensday:{label:'Día Internacional de la Mujer',icon:'💜',items:['💜','🌷','✨','🌸'],className:'womensday'},
+  spring:{label:'Primavera',icon:'🌸',items:['🌸','🌼','🦋','🍃'],className:'spring'},
+  laborday:{label:'Día del Trabajo',icon:'🛠️',items:['🛠️','⚙️','⭐','✨'],className:'laborday'},
+  bookday:{label:'Día Internacional del Libro',icon:'📚',items:['📚','📖','✍️','✨'],className:'bookday'},
+  waterday:{label:'Día Mundial del Agua',icon:'💧',items:['💧','🌊','🐬','🫧'],className:'waterday'},
+  easter:{label:'Semana Santa y Pascua',icon:'🐣',items:['🐣','🥚','🌷','🕊️'],className:'easter'},
+  earthday:{label:'Día de la Tierra',icon:'🌎',items:['🌎','🌱','🌿','🦋'],className:'earthday'},
+  mothersday:{label:'Día de la Madre',icon:'🌷',items:['🌷','💐','💗','🌸'],className:'mothersday'},
+  environment:{label:'Día Mundial del Medio Ambiente',icon:'🌳',items:['🌳','🌱','🌎','🦋'],className:'environment'},
+  pride:{label:'Mes del Orgullo',icon:'🏳️‍🌈',items:['🏳️‍🌈','🌈','✨','💖'],className:'pride'},
+  fathersday:{label:'Día del Padre',icon:'👔',items:['👔','💙','🎁','⭐'],className:'fathersday'},
+  teachersday:{label:'Día del Maestro (Guatemala)',icon:'📚',items:['📚','✏️','🎓','⭐'],className:'teachersday'},
+  summer:{label:'Verano',icon:'☀️',items:['☀️','🌴','🌊','🍉'],className:'summer'},
+  friendship:{label:'Día Internacional de la Amistad',icon:'🤝',items:['🤝','💛','🎉','✨'],className:'friendship'},
+  independence:{label:'Independencia de Guatemala',icon:'🇬🇹',items:['🇬🇹','🎆','💙','🤍'],className:'independence'},
+  halloween:{label:'Halloween',icon:'🎃',items:['🎃','🦇','👻','🕸️'],className:'halloween'},
+  childrensday:{label:'Día del Niño (Guatemala)',icon:'🧸',items:['🧸','🎈','🎨','🎁'],className:'childrensday'},
+  autumn:{label:'Otoño',icon:'🍂',items:['🍂','🍁','✨','🌰'],className:'autumn'},
+  dayofdead:{label:'Día de Todos los Santos y Día de Muertos',icon:'🕯️',items:['🕯️','🌼','💀','✨'],className:'dayofdead'},
+  thanksgiving:{label:'Acción de Gracias',icon:'🦃',items:['🦃','🍁','🌽','✨'],className:'thanksgiving'},
+  blackfriday:{label:'Black Friday',icon:'🛍️',items:['🛍️','🏷️','💳','✨'],className:'blackfriday'},
+  cybermonday:{label:'Cyber Monday',icon:'💻',items:['💻','⚡','🛒','✨'],className:'cybermonday'},
+  collab:{label:'Colaboración',icon:'✨',items:['✨','⭐','💫','🎉'],className:'collab'}
+ };
+ function easterSunday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(y,month-1,day)}
+ function addDays(date,n){const d=new Date(date);d.setDate(d.getDate()+n);return d}
+ function isoDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'T00:00:00'}
+ function nthWeekday(y,m,weekday,n){const d=new Date(y,m,1);return 1+((weekday-d.getDay()+7)%7)+(n-1)*7}
+ function buildSchedule(y){const easter=easterSunday(y),thanksgiving=new Date(y,10,nthWeekday(y,10,4,4)),blackFriday=addDays(thanksgiving,1),cyberMonday=addDays(thanksgiving,4);const ranges=[
+  ['newyear',new Date(y,0,1),new Date(y,0,3)],['winter',new Date(y,0,7),new Date(y,1,2)],['winter',new Date(y,1,3),new Date(y,1,7)],['kings',new Date(y,0,4),new Date(y,0,7)],['candlemas',new Date(y,1,2),new Date(y,1,3)],['valentine',new Date(y,1,7),new Date(y,1,17)],
+  ['womensday',new Date(y,2,8),new Date(y,2,9)],['waterday',new Date(y,2,22),new Date(y,2,23)],
+  ['carnival',addDays(easter,-50),addDays(easter,-46)],['easter',addDays(easter,-7),addDays(easter,2)],['earthday',new Date(y,3,22),new Date(y,3,23)],['bookday',new Date(y,3,23),new Date(y,3,24)],['laborday',new Date(y,4,1),new Date(y,4,2)],
+  ['mothersday',new Date(y,4,10),new Date(y,4,11)],['pride',new Date(y,5,1),new Date(y,6,1)],['environment',new Date(y,5,5),new Date(y,5,6)],
+  ['fathersday',new Date(y,5,17),new Date(y,5,18)],['teachersday',new Date(y,5,25),new Date(y,5,26)],['friendship',new Date(y,6,30),new Date(y,6,31)],
+  ['independence',new Date(y,8,15),new Date(y,8,16)],['childrensday',new Date(y,9,1),new Date(y,9,2)],['halloween',new Date(y,9,30),new Date(y,10,1)],
+  ['dayofdead',new Date(y,10,1),new Date(y,10,3)],['thanksgiving',thanksgiving,addDays(thanksgiving,1)],['blackfriday',blackFriday,addDays(blackFriday,1)],['cybermonday',cyberMonday,addDays(cyberMonday,1)],
+  ['christmas',new Date(y,11,1),new Date(y+1,0,1)],['newyear',new Date(y+1,0,1),new Date(y+1,0,3)],
+  ['spring',new Date(y,2,1),new Date(y,5,1)],['summer',new Date(y,5,1),new Date(y,8,20)],['autumn',new Date(y,9,6),new Date(y,11,1)]
+ ];return ranges.map(([id,start,end])=>({id,start:isoDate(start),end:isoDate(end)}))}
+ const schedule=buildSchedule(new Date().getFullYear());
+ let previewState=null,collabState=null;
+ function scheduled(now=new Date()){
+  const y=now.getFullYear(),m=now.getMonth(),d=now.getDate(),easter=easterSunday(y),ts=now.getTime();
+  const between=(a,b)=>ts>=a.getTime()&&ts<b.getTime();
+  const thanksgiving=new Date(y,10,nthWeekday(y,10,4,4)),blackFriday=addDays(thanksgiving,1),cyberMonday=addDays(thanksgiving,4);
+  // Fechas especiales tienen prioridad sobre las temporadas generales.
+  if(m===0&&d>=1&&d<=3)return'newyear';if(m===0&&d>=4&&d<=6)return'kings';
+  if(m===1&&d===2)return'candlemas';if(m===0&&d>=7||m===1&&d<=6)return'winter';if(m===1&&d>=7&&d<=16)return'valentine';
+  if(between(addDays(easter,-50),addDays(easter,-46)))return'carnival';
+  if(m===2&&d===8)return'womensday';if(m===2&&d===22)return'waterday';
+  if(between(addDays(easter,-7),addDays(easter,2)))return'easter';
+  if(m===3&&d===22)return'earthday';if(m===3&&d===23)return'bookday';if(m===4&&d===1)return'laborday';if(m===4&&d===10)return'mothersday';
+  if(m===5&&d===5)return'environment';if(m===5&&d===17)return'fathersday';if(m===5&&d===25)return'teachersday';
+  if(m===6&&d===30)return'friendship';if(m===8&&d===15)return'independence';
+  if(m===9&&d===1)return'childrensday';if(m===9&&d===31)return'halloween';
+  if(m===10&&d===1||m===10&&d===2)return'dayofdead';
+  if(between(thanksgiving,addDays(thanksgiving,1)))return'thanksgiving';if(between(blackFriday,addDays(blackFriday,1)))return'blackfriday';if(between(cyberMonday,addDays(cyberMonday,1)))return'cybermonday';
+  if(m===11)return'christmas';if(m===0&&d<=2)return'newyear';
+  if(m===5)return'pride';
+  if(m>=2&&m<=4)return'spring';if(m>=5&&m<=8&&(m!==8||d<20))return'summer';
+  if(m===8&&d>=20||m===9&&d<6)return'halloween';if(m===9&&d>=6||m===10||m===11&&d<=30)return'autumn';
+  return'default';
+ }
+ function clearClasses(){Object.values(themes).forEach(t=>root.classList.remove('f2-fulltheme-'+t.className));root.classList.remove('f2-fulltheme-collab')}
+ function decorate(id){let layer=document.getElementById('f2-season-decor');if(!layer){layer=document.createElement('div');layer.id='f2-season-decor';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer)}layer.replaceChildren();const data=themes[id];if(!data){layer.remove();document.getElementById('f2-season-label')?.remove();return}
+  const garland=document.createElement('div');garland.className='f2-decor-garland';layer.appendChild(garland);
+  ['left','right'].forEach(side=>{const c=document.createElement('span');c.className='f2-decor-corner '+side;c.textContent=data.icon;layer.appendChild(c)});
+  for(let i=0;i<12;i++){const o=document.createElement('i');o.className='f2-decor-orb';o.style.left=(5+i*8)+'%';o.style.top=(i%2?18:30)+'px';o.style.animationDelay=(i*.17)+'s';layer.appendChild(o)}
+  const label=document.getElementById('f2-season-label')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'f2-season-label'}));label.textContent=data.icon+' '+(collabState?.name&&id==='collab'?collabState.name:data.label)+' · FUEGOff2';
+ }
+ function apply(id,source='auto'){if(!themes[id]&&id!=='default')id='default';clearClasses();if(id==='default'){decorate('');root.dataset.f2ActiveTheme='default'}else{root.classList.add('f2-fulltheme-'+id);decorate(id);root.dataset.f2ActiveTheme=id}root.dataset.f2ThemeSource=source;window.dispatchEvent(new CustomEvent('f2-season-preview-change',{detail:{theme:id,source}}));return id}
+ function restorePrivatePreview(){if(!PRIVATE_TEST_BUILD)return;try{const raw=localStorage.getItem(KEY);if(!raw)return;const v=JSON.parse(raw);if(v?.type==='theme'&&themes[v.theme]&&v.theme!=='collab')previewState={type:'theme',theme:v.theme};else if(v?.type==='collab'&&typeof v.name==='string')collabState={name:v.name,accent:/^#[0-9a-f]{6}$/i.test(v.accent||'')?v.accent:'#42baff'},previewState={type:'collab'};}catch(_){previewState=null;collabState=null}}
+ function refresh(){if(PRIVATE_TEST_BUILD&&previewState){if(previewState.type==='collab'&&collabState){root.style.setProperty('--f2-event-accent',collabState.accent);root.style.setProperty('--f2-event-glow',collabState.accent+'33');root.dataset.f2Collaboration=collabState.name;return apply('collab','preview-collaboration')}return apply(previewState.theme,'preview')}return apply(scheduled(),'schedule')}
+ function applyPreview(id){if(!PRIVATE_TEST_BUILD||!themes[id]||id==='collab')return false;previewState={type:'theme',theme:id};collabState=null;try{localStorage.setItem(KEY,JSON.stringify(previewState))}catch(_){}root.classList.remove('f2-collaboration-active');root.style.removeProperty('--f2-event-accent');root.style.removeProperty('--f2-event-glow');delete root.dataset.f2Collaboration;refresh();return true}
+ function applyCollaboration(config={}){if(!PRIVATE_TEST_BUILD)return false;const name=String(config.name||'Colaboración de prueba').trim().slice(0,80)||'Colaboración de prueba',accent=/^#[0-9a-f]{6}$/i.test(config.accent||'')?config.accent:'#42baff';collabState={name,accent};previewState={type:'collab'};try{localStorage.setItem(KEY,JSON.stringify({type:'collab',name,accent}))}catch(_){}root.style.setProperty('--f2-event-accent',accent);root.style.setProperty('--f2-event-glow',accent+'33');root.dataset.f2Collaboration=name;root.classList.add('f2-collaboration-active');refresh();return true}
+ function clearPreview(){previewState=null;collabState=null;try{localStorage.removeItem(KEY)}catch(_){}root.classList.remove('f2-collaboration-active');root.style.removeProperty('--f2-event-accent');root.style.removeProperty('--f2-event-glow');delete root.dataset.f2Collaboration;refresh();return true}
+ restorePrivatePreview();window.FUEGOff2SeasonThemes={themes,schedule,applyPreview,applyCollaboration,clearPreview,refresh,getStatus(){return{theme:root.dataset.f2ActiveTheme||'default',source:root.dataset.f2ThemeSource||'schedule',privateTestBuild:PRIVATE_TEST_BUILD,collaboration:collabState?{...collabState}:null}}};
+ refresh();window.setInterval(refresh,60000);
+})();
+</script>
+
