@@ -3123,7 +3123,7 @@ function drawText(ctx,t,x,y,font,color){ctx.font=font;ctx.fillStyle=color;ctx.fi
 window.thDownloadProof=()=>{const canvas=$('thWinnerCanvas');if(!canvas)return;const a=document.createElement('a');a.download='FUEGOff2_TOP_CABEZAS_comprobante.png';a.href=canvas.toDataURL('image/png');a.click()};
 window.thShareProof=async()=>{const canvas=$('thWinnerCanvas');if(!canvas)return;try{const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const file=new File([blob],'FUEGOff2_TOP_CABEZAS_comprobante.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:'TOP CABEZAS · FUEGOff2',text:'Comprobante de participación TOP CABEZAS'});else window.thDownloadProof()}catch(e){window.thDownloadProof()}};
 
-function init(){ensureEventCollection();seedNews();if(user()!=='invitado')loginMission();render();const old=window.showSection;if(typeof old==='function'&&!old.__thMissionsV2){const wrapped=function(id){const r=old.apply(this,arguments);if(id==='topHeads')render();if(id==='adminhub')renderAdmin();return r};wrapped.__thMissionsV2=true;window.showSection=wrapped}}
+window.thMissionEnsureEventCollection=ensureEventCollection;function init(){ensureEventCollection();seedNews();if(user()!=='invitado')loginMission();render();const old=window.showSection;if(typeof old==='function'&&!old.__thMissionsV2){const wrapped=function(id){const r=old.apply(this,arguments);if(id==='topHeads')render();if(id==='adminhub')renderAdmin();return r};wrapped.__thMissionsV2=true;window.showSection=wrapped}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();window.setInterval(()=>{if(linkEventExpired())seedNews();},60000);window.addEventListener('storage',e=>{if([STORE,TOP,NEWS].includes(e.key)){state=read(STORE,state);render()}});
 })();
 </script>
@@ -3260,6 +3260,40 @@ document.addEventListener('click',e=>{const goBtn=e.target.closest('[data-f2-vne
 document.addEventListener('change',e=>{if(e.target.id==='f2VNextBackupFile')importLocal(e.target.files?.[0]);});
 function init(){addQuickNav();addLocalBox();addMissionLinks();const panel=$('thMissionPanel');if(panel)new MutationObserver(()=>addMissionLinks()).observe(panel,{childList:true,subtree:true});try{navigator.storage?.persist?.().then(ok=>{const el=$('f2VNextStorageStatus');if(el)el.title=ok?'El navegador concedió almacenamiento persistente.':'El navegador puede limpiar datos locales si necesita espacio.'}).catch(()=>{});}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+<script id="f2-topheads-puzzle-activation-repair">
+(()=>{'use strict';
+const KEY='fuegoff2_top_cabezas_v1', CID='topheads_mission_event_2026_01';
+function repair(){
+ try{
+  if(typeof window.thMissionEnsureEventCollection==='function') window.thMissionEnsureEventCollection();
+  let d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!d||typeof d!=='object')return;
+  d.collections=Array.isArray(d.collections)?d.collections:[];
+  d.inventory=d.inventory&&typeof d.inventory==='object'?d.inventory:{};
+  d.pieceRarities=d.pieceRarities&&typeof d.pieceRarities==='object'?d.pieceRarities:{};
+  d.placed=d.placed&&typeof d.placed==='object'?d.placed:{};
+  d.completed=Array.isArray(d.completed)?d.completed:[];
+  let c=d.collections.find(x=>String(x.id)===CID);
+  if(!c)return;
+  const now=Date.now(), end=new Date(c.expiresAt||'').getTime();
+  if(!Number.isFinite(end)||end<=now){
+    const next=new Date(now+7*86400000).toISOString();
+    c.expiresAt=next;c.expired=false;c.active=true;
+  }
+  if(!c.expired && new Date(c.expiresAt).getTime()>now){
+    c.active=true;
+    d.active=CID;
+  }
+  localStorage.setItem(KEY,JSON.stringify(d));
+  if(typeof window.thRender==='function')window.thRender();
+ }catch(e){console.warn('TOP CABEZAS: reparación de activación no aplicada',e)}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(repair,0),{once:true});
+else setTimeout(repair,0);
+window.addEventListener('pageshow',()=>setTimeout(repair,0));
 })();
 </script>
 </body>
