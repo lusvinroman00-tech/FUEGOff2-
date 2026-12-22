@@ -266,7 +266,15 @@ html.f2-season-holiday header,html.f2-season-holiday .header,html.f2-season-holi
 .th-rules{display:inline-block;margin:8px 0 14px!important;padding:0!important;border:0!important;background:transparent!important}.th-rules summary{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #5ecfff66;border-radius:999px;background:#12243a;color:#b8eaff!important;font-size:12px;list-style:none}.th-rules summary::-webkit-details-marker{display:none}.th-rules[open]{display:block}.th-rules[open] summary{margin-bottom:8px}.th-rules ol{padding:12px 18px 12px 34px;border:1px solid #ffffff20;border-radius:12px;background:#0c1422}
 @media(max-width:600px){.f2-topheads-feature,.f2-feedback-home{align-items:flex-start}.f2-topheads-feature-icon{font-size:52px}.f2-feedback-home{flex-direction:column}}
 </style>
-</head>
+<style id="f2-recharges-update">
+.f2-recharge-note{font-size:12px;color:#a9bfd8;line-height:1.5}
+.f2-recharge-extra{margin-top:12px;padding:13px;border:1px solid #48caff44;border-radius:12px;background:#0b1424}
+.f2-recharge-extra[hidden]{display:none}.f2-recharge-extra h3{margin:0 0 8px}
+.f2-recharge-extra small{display:block;color:#b9c7df;margin-top:7px}
+.f2-recharge-admin-notice{margin-top:14px;border-color:#ff526b55}
+.f2-recharges-shell input,.f2-recharges-shell select{max-width:100%;box-sizing:border-box}
+@media(max-width:650px){.f2-recharges-packages{grid-template-columns:repeat(2,minmax(0,1fr))}.f2-recharge-pack{min-width:0;padding:10px}.f2-recharge-pack b{font-size:15px}}
+</style></head>
 <body class="gate-open"><div id="socialWelcomeGate" class="social-gate" role="dialog" aria-modal="true" aria-labelledby="socialGateTitle">
  <div class="social-gate-inner">
   <div class="social-gate-logo">F2</div>
@@ -539,37 +547,37 @@ Premio sorpresa</textarea><div class="row"><button onclick="saveRewards()">Guard
 <section class="section" id="diagnostics154"><div class="section-head"><div><h2>🧰 Diagnóstico y reparación 15.4</h2><p>Comprobaciones locales para detectar identificadores duplicados y enlaces a secciones ausentes. No sustituye una prueba completa en navegador.</p></div><span class="tag">CONTROL DE CALIDAD</span></div><div class="card full"><p>Ejecuta una revisión antes de publicar cambios. Esta herramienta solo informa; no modifica ni borra tus datos.</p><button onclick="runDiagnostics154()">🔎 Revisar estructura</button><button class="secondary" onclick="downloadDiagnostics154()">⬇ Descargar informe</button><div id="diagnosticsResult154" class="output" aria-live="polite">Todavía no se ha ejecutado el diagnóstico.</div></div></section>
 
 <section class="section" id="f2Recharges">
- <div class="section-head"><div><h2>💎 FUEGOff2 RECARGAS</h2><p>Selecciona un paquete de diamantes y prepara una solicitud de recarga.</p></div><span class="tag">MÓDULO INTEGRADO</span></div>
+ <div class="section-head"><div><h2>💎 FUEGOff2 RECARGAS</h2><p>Catálogo de diamantes Free Fire · precios en quetzales</p></div><span class="tag">RECARGAS</span></div>
  <div class="f2-recharges-shell">
-  <div class="f2-recharges-head"><div><h2>Recarga tus diamantes</h2><p>Ingresa tu ID de jugador, elige un paquete y revisa el resumen. La solicitud se procesa mediante una API de servidor; este módulo no incluye credenciales privadas en el navegador.</p></div><span class="f2-recharges-badge">FUEGOff2 · RECARGAS</span></div>
-  <div class="f2-recharges-layout">
-   <div>
-    <label for="f2RechargePlayerId">ID DE JUGADOR FREE FIRE</label><input id="f2RechargePlayerId" inputmode="numeric" maxlength="20" placeholder="Ej. 1234567890" autocomplete="off">
-    <label>PAQUETE DE DIAMANTES</label>
-    <div class="f2-recharges-packages" id="f2RechargePackages">
-     <button type="button" class="f2-recharge-pack" data-pack="100"><b>💎 100</b><small>Q9.00 · demo de precio</small></button>
-     <button type="button" class="f2-recharge-pack" data-pack="310"><b>💎 310</b><small>Q25.00 · demo de precio</small></button>
-     <button type="button" class="f2-recharge-pack" data-pack="520"><b>💎 520</b><small>Q40.00 · demo de precio</small></button>
-     <button type="button" class="f2-recharge-pack" data-pack="1060"><b>💎 1,060</b><small>Q78.00 · demo de precio</small></button>
-     <button type="button" class="f2-recharge-pack" data-pack="2180"><b>💎 2,180</b><small>Q155.00 · demo de precio</small></button>
-     <button type="button" class="f2-recharge-pack" data-pack="5600"><b>💎 5,600</b><small>Q385.00 · demo de precio</small></button>
-    </div>
-    <label for="f2RechargePayment">MÉTODO DE PAGO</label><select id="f2RechargePayment"><option value="">Selecciona método (aún sin pasarela activa)</option><option value="card">Tarjeta</option><option value="transfer">Transferencia</option><option value="deposit">Depósito</option></select>
+  <div class="f2-recharges-head"><div><h2>Recarga tus diamantes</h2><p>El servidor debe confirmar precio, pago y entrega antes de completar una compra.</p></div><span class="f2-recharges-badge">FUEGOff2 · RECARGAS</span></div>
+  <div class="f2-recharges-layout"><div>
+   <label for="f2RechargePlayerId">ID DE JUGADOR FREE FIRE</label><input id="f2RechargePlayerId" inputmode="numeric" maxlength="20" placeholder="Tu ID de jugador" autocomplete="off">
+   <label for="f2RechargeRegion">SERVIDOR / REGIÓN</label><select id="f2RechargeRegion"><option value="">Seleccionar región si la solicita el proveedor</option><option value="LATAM">LATAM</option></select>
+   <label>PAQUETE DE DIAMANTES</label><div class="f2-recharges-packages" id="f2RechargePackages">
+    <button type="button" class="f2-recharge-pack" data-pack="110"><b>💎 110 diamantes</b><small>Precio final Q8.00</small></button>
+    <button type="button" class="f2-recharge-pack" data-pack="341"><b>💎 341 diamantes</b><small>Precio final Q24.24</small></button>
+    <button type="button" class="f2-recharge-pack" data-pack="572"><b>💎 572 diamantes</b><small>Precio final Q39.71</small></button>
+    <button type="button" class="f2-recharge-pack" data-pack="1166"><b>💎 1,166 diamantes</b><small>Precio final Q76.06</small></button>
+    <button type="button" class="f2-recharge-pack" data-pack="2398"><b>💎 2,398 diamantes</b><small>Precio final Q150.38</small></button>
+    <button type="button" class="f2-recharge-pack" data-pack="6160"><b>💎 6,160 diamantes</b><small>Precio final Q382.80</small></button>
    </div>
-   <aside class="f2-recharge-summary">
-    <h3>Resumen del pedido</h3>
-    <div class="f2-recharge-sumrow"><span>ID jugador</span><strong id="f2RechargeSumPlayer">—</strong></div>
-    <div class="f2-recharge-sumrow"><span>Paquete</span><strong id="f2RechargeSumPack">Ninguno</strong></div>
-    <div class="f2-recharge-sumrow"><span>Pago</span><strong id="f2RechargeSumMethod">No seleccionado</strong></div>
-    <div class="f2-recharge-sumrow"><span>Total</span><strong id="f2RechargeSumTotal">Q0.00</strong></div>
-    <button type="button" id="f2RechargeSubmit" disabled style="width:100%;margin-top:12px">Enviar solicitud</button>
-    <div class="f2-recharge-status" id="f2RechargeStatus" role="status">Conexión backend pendiente de configurar. No se ha realizado ningún cobro ni se entregan diamantes reales en esta versión.</div>
-   </aside>
-  </div>
+   <label for="f2RechargePriceTier">PRECIO APLICABLE</label><select id="f2RechargePriceTier"><option value="final">Precio final</option><option value="offer">Oferta (si está activa)</option><option value="first">Primera compra (bienvenida)</option></select>
+   <p class="f2-recharge-note">La elegibilidad y las promociones activas deben verificarse en el servidor. El precio definitivo nunca se acepta desde el navegador.</p>
+   <label for="f2RechargePayment">MÉTODO DE PAGO</label><select id="f2RechargePayment"><option value="">Selecciona un método</option><option value="transfer">Transferencia bancaria</option><option value="deposit">Depósito bancario</option><option value="payment_link">Enlace de pago</option><option value="card">Tarjeta débito/crédito</option><option value="other">Otro proveedor</option></select>
+   <div id="f2RechargeManualPayment" class="f2-recharge-extra" hidden><h3>Comprobante de pago</h3><label for="f2RechargeAmount">Monto pagado (Q)</label><input id="f2RechargeAmount" type="number" min="0.01" step="0.01" placeholder="0.00"><label for="f2RechargeDate">Fecha del pago</label><input id="f2RechargeDate" type="date"><label for="f2RechargeProof">Captura o comprobante</label><input id="f2RechargeProof" type="file" accept="image/*,.pdf"><small>El comprobante requiere revisión manual; no se aprueba automáticamente.</small></div>
+  </div><aside class="f2-recharge-summary"><h3>Resumen del pedido</h3>
+   <div class="f2-recharge-sumrow"><span>ID jugador</span><strong id="f2RechargeSumPlayer">—</strong></div>
+   <div class="f2-recharge-sumrow"><span>Paquete</span><strong id="f2RechargeSumPack">Ninguno</strong></div>
+   <div class="f2-recharge-sumrow"><span>Precio aplicado</span><strong id="f2RechargeSumTier">Precio final</strong></div>
+   <div class="f2-recharge-sumrow"><span>Pago</span><strong id="f2RechargeSumMethod">No seleccionado</strong></div>
+   <div class="f2-recharge-sumrow"><span>Total mostrado</span><strong id="f2RechargeSumTotal">Q0.00</strong></div>
+   <button type="button" id="f2RechargeSubmit" disabled style="width:100%;margin-top:12px">Continuar con pedido</button>
+   <div class="f2-recharge-status" id="f2RechargeStatus" role="status">Interfaz actualizada. La conexión de producción requiere backend seguro, Central One Global y proveedores de pago configurados.</div>
+   <hr><h3>Consultar pedido</h3><label for="f2RechargeLookupId">Número de pedido</label><input id="f2RechargeLookupId" placeholder="Número de pedido" autocomplete="off"><button type="button" id="f2RechargeLookup">Consultar estado</button><div class="f2-recharge-status" id="f2RechargeLookupStatus" role="status">Introduce el número de pedido.</div>
+  </aside></div>
  </div>
-</section>
-
-<section class="section" id="translator">
+ <div class="card full f2-recharge-admin-notice"><h3>👑 Administración de RECARGAS</h3><p>Precios, promociones, métodos bancarios, pagos, clientes, saldo y ganancias deben administrarse desde un backend autenticado. No se crea un panel local manipulable desde el navegador.</p><p><strong>Estado:</strong> interfaz preparada; el backend y las credenciales de Central One no vienen incluidos en el HTML recibido.</p></div>
+</section><section class="section" id="translator">
  <div class="section-head"><div><h2>🌍 Traductor FUEGOff2</h2><p>Traduce texto, imágenes y archivos; descarga los resultados en tu dispositivo.</p></div><span class="tag">TRADUCTOR MULTIMEDIA</span></div>
  <div class="grid">
   <div class="card">
@@ -3717,48 +3725,61 @@ window.addEventListener('f2-topheads-balance-sync',e=>{
 </script>
 
 <script>
-/* FUEGOff2 RECARGAS — frontend module. API route is same-origin and has no provider secret. */
+/* FUEGOff2 RECARGAS — interfaz; el servidor recalcula precios y valida cada operación. */
 (function(){
  'use strict';
  const packages=[
-  {id:'100',diamonds:'100',price:9.00},{id:'310',diamonds:'310',price:25.00},
-  {id:'520',diamonds:'520',price:40.00},{id:'1060',diamonds:'1,060',price:78.00},
-  {id:'2180',diamonds:'2,180',price:155.00},{id:'5600',diamonds:'5,600',price:385.00}
+  {id:'110',diamonds:'110',first:7,offer:7.8,final:8},
+  {id:'341',diamonds:'341',first:21.21,offer:23.63,final:24.24},
+  {id:'572',diamonds:'572',first:34.74,offer:38.72,final:39.71},
+  {id:'1166',diamonds:'1,166',first:66.55,offer:74.15,final:76.06},
+  {id:'2398',diamonds:'2,398',first:131.58,offer:146.62,final:150.38},
+  {id:'6160',diamonds:'6,160',first:334.95,offer:373.23,final:382.80}
  ];
- const el=id=>document.getElementById(id);
- let selected=null;
+ const el=id=>document.getElementById(id);let selected=null,busy=false,pendingIdempotency=null;
  const money=n=>'Q'+Number(n).toFixed(2);
- const paymentLabels={card:'Tarjeta',transfer:'Transferencia',deposit:'Depósito'};
+ const methods={card:'Tarjeta',transfer:'Transferencia bancaria',deposit:'Depósito bancario',payment_link:'Enlace de pago',other:'Otro proveedor'};
+ const tiers={first:'Primera compra',offer:'Oferta',final:'Precio final'};
  function update(){
-  const player=(el('f2RechargePlayerId')?.value||'').trim();
-  const payment=el('f2RechargePayment')?.value||'';
+  const player=(el('f2RechargePlayerId')?.value||'').trim(),method=el('f2RechargePayment')?.value||'',tier=el('f2RechargePriceTier')?.value||'final';
   el('f2RechargeSumPlayer').textContent=player||'—';
   el('f2RechargeSumPack').textContent=selected?selected.diamonds+' diamantes':'Ninguno';
-  el('f2RechargeSumMethod').textContent=paymentLabels[payment]||'No seleccionado';
-  el('f2RechargeSumTotal').textContent=selected?money(selected.price):'Q0.00';
-  el('f2RechargeSubmit').disabled=!(player.length>=5&&/^\d+$/.test(player)&&selected&&payment);
+  el('f2RechargeSumTier').textContent=tiers[tier]||'Precio final';
+  el('f2RechargeSumMethod').textContent=methods[method]||'No seleccionado';
+  el('f2RechargeSumTotal').textContent=selected?money(selected[tier]):'Q0.00';
+  el('f2RechargeManualPayment').hidden=!['transfer','deposit'].includes(method);
+  el('f2RechargeSubmit').disabled=busy||!(player.length>=5&&/^\\d+$/.test(player)&&selected&&method);
  }
  document.querySelectorAll('#f2RechargePackages [data-pack]').forEach(btn=>btn.addEventListener('click',()=>{
   selected=packages.find(p=>p.id===btn.dataset.pack)||null;
-  document.querySelectorAll('#f2RechargePackages .f2-recharge-pack').forEach(b=>b.classList.toggle('selected',b===btn));
-  update();
+  document.querySelectorAll('#f2RechargePackages .f2-recharge-pack').forEach(b=>b.classList.toggle('selected',b===btn));update();
  }));
- el('f2RechargePlayerId')?.addEventListener('input',update);
- el('f2RechargePayment')?.addEventListener('change',update);
+ ['f2RechargePlayerId','f2RechargePayment','f2RechargePriceTier'].forEach(id=>el(id)?.addEventListener(id==='f2RechargePlayerId'?'input':'change',update));
  el('f2RechargeSubmit')?.addEventListener('click',async()=>{
-  const player=(el('f2RechargePlayerId').value||'').trim();
-  const payment=el('f2RechargePayment').value;
-  if(!selected||player.length<5||!/^\d+$/.test(player)||!payment)return;
-  const btn=el('f2RechargeSubmit'),status=el('f2RechargeStatus');
-  btn.disabled=true;btn.textContent='Enviando…';
-  status.textContent='Contactando el backend seguro de Vercel…';
+  if(busy||!selected)return;
+  const player=el('f2RechargePlayerId').value.trim(),method=el('f2RechargePayment').value;
+  if(player.length<5||!/^\\d+$/.test(player)||!method)return;
+  if(['transfer','deposit'].includes(method)){
+   el('f2RechargeStatus').textContent='Los pagos manuales están preparados visualmente, pero falta el endpoint seguro de carga y almacenamiento de comprobantes. No envíes datos ni consideres este pago registrado todavía.';return;
+  }
+  const btn=el('f2RechargeSubmit'),status=el('f2RechargeStatus');busy=true;btn.disabled=true;btn.textContent='Enviando…';
+  status.textContent='Enviando solicitud al backend seguro…';
   try{
-   const response=await fetch('/api/recharges/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({playerId:player,packageId:selected.id,paymentMethod:payment})});
+   if(!pendingIdempotency)pendingIdempotency=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
+   const key=pendingIdempotency;
+   const response=await fetch('/api/recharges/order',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({playerId:player,packageId:selected.id,paymentMethod:method,priceTier:el('f2RechargePriceTier').value,region:el('f2RechargeRegion').value})});
    const result=await response.json().catch(()=>({message:'Respuesta no válida del servidor.'}));
-   status.textContent=result.message|| (response.ok?'Solicitud recibida.':'No se pudo procesar la solicitud.');
-   if(response.ok&&result.orderId)status.textContent+='\\nNúmero de solicitud: '+result.orderId;
-  }catch(e){status.textContent='No se pudo conectar con el backend. Verifica que el proyecto esté desplegado en Vercel y que la ruta /api/recharges/order exista.'}
-  finally{btn.textContent='Enviar solicitud';update();}
+   if(!response.ok)throw new Error(result.message||'El backend no pudo crear el pedido.');
+   pendingIdempotency=null;
+   status.textContent=(result.message||'Solicitud recibida.')+(result.orderId?'\\nNúmero de pedido: '+result.orderId:'')+'\\nEl pedido no se considera pagado ni completado hasta confirmación del servidor.';
+  }catch(err){status.textContent='No se pudo crear el pedido: '+err.message+'. Debe desplegarse y configurarse /api/recharges/order. No se ha confirmado ningún cobro ni recarga.'}
+  finally{busy=false;btn.textContent='Continuar con pedido';update()}
+ });
+ el('f2RechargeLookup')?.addEventListener('click',async()=>{
+  const id=el('f2RechargeLookupId').value.trim(),out=el('f2RechargeLookupStatus');if(!id){out.textContent='Introduce un número de pedido.';return}
+  out.textContent='Consultando…';
+  try{const r=await fetch('/api/recharges/order/'+encodeURIComponent(id),{headers:{'Accept':'application/json'}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Consulta no disponible.');out.textContent=d.message||('Estado: '+(d.status||'Respuesta recibida'))}
+  catch(e){out.textContent='No se pudo consultar: '+e.message+'. La consulta debe implementarse en el backend.'}
  });
  update();
 })();
