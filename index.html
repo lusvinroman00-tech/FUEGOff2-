@@ -3771,7 +3771,8 @@ window.addEventListener('f2-topheads-balance-sync',e=>{
    const result=await response.json().catch(()=>({message:'Respuesta no válida del servidor.'}));
    if(!response.ok)throw new Error(result.message||'El backend no pudo crear el pedido.');
    pendingIdempotency=null;
-   status.textContent=(result.message||'Solicitud recibida.')+(result.orderId?'\\nNúmero de pedido: '+result.orderId:'')+'\\nEl pedido no se considera pagado ni completado hasta confirmación del servidor.';
+   if(result.checkoutUrl){status.textContent='Abriendo el checkout seguro de Recurrente…';window.location.assign(result.checkoutUrl);return;}
+   status.textContent=result.message||'No se recibió un enlace de pago válido.';
   }catch(err){status.textContent='No se pudo crear el pedido: '+err.message+'. Debe desplegarse y configurarse /api/recharges/order. No se ha confirmado ningún cobro ni recarga.'}
   finally{busy=false;btn.textContent='Continuar con pedido';update()}
  });
