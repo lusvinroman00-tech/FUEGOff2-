@@ -3767,7 +3767,7 @@ window.addEventListener('f2-topheads-balance-sync',e=>{
   try{
    if(!pendingIdempotency)pendingIdempotency=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
    const key=pendingIdempotency;
-   const response=await fetch('/api/recharges/order',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({playerId:player,packageId:selected.id,paymentMethod:method,priceTier:el('f2RechargePriceTier').value,region:el('f2RechargeRegion').value})});
+   const response=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({playerId:player,packageId:selected.id,paymentMethod:method,priceTier:el('f2RechargePriceTier').value,region:el('f2RechargeRegion').value})});
    const result=await response.json().catch(()=>({message:'Respuesta no válida del servidor.'}));
    if(!response.ok)throw new Error(result.message||'El backend no pudo crear el pedido.');
    pendingIdempotency=null;
